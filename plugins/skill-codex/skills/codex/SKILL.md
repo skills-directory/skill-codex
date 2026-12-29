@@ -6,13 +6,13 @@ description: Use when the user asks to run Codex CLI (codex exec, codex resume) 
 # Codex Skill Guide
 
 ## Running a Task
-1. For a new session (resumes inherit the prior model/effort — see step 5), ask the user (via `AskUserQuestion`) which **model** AND which **reasoning effort** to use, in a **single prompt with two questions**. When the user expresses no preference, default to `gpt-6-astra` at `high`.
-   - **Model** — default `gpt-6-astra`:
-     - *GPT-6:* `gpt-6-astra` (frontier / most capable — **default**), `gpt-6.1-sol` (latest workhorse for coding and everyday work), `gpt-6-sol` (previous-generation workhorse), `gpt-6-luna` (fast & affordable, easier tasks)
-     - *GPT-5.6:* `gpt-5.6-sol` (reliable agentic workhorse), `gpt-5.6-terra` (balanced, everyday), `gpt-5.6-luna` (fast & affordable)
-     - *Legacy (rejected as unsupported when Codex is signed in with a ChatGPT account):* `gpt-5.5`, `gpt-5.4`, `gpt-5.4-mini`, `gpt-5.3-codex-spark`, `gpt-5.3-codex`
+1. For a new session (resumes inherit the prior model/effort — see step 5), ask the user (via `AskUserQuestion`) which **model** AND which **reasoning effort** to use, in a **single prompt with two questions**. When the user expresses no preference, default to `gpt-6.3-astra` at `high`.
+   - **Model** — default `gpt-6.3-astra`:
+     - *Current:* `gpt-6.3-astra` (frontier / most capable — **default**), `gpt-6.2-sol` (workhorse for coding and everyday work), `gpt-6.1-terra` (efficient, visual understanding and computer use), `gpt-6-luna` (fast & affordable, easier tasks)
+     - *Previous generation:* `gpt-6.2-astra` and `gpt-6-astra` (frontier), `gpt-6.1-sol` and `gpt-6-sol` (workhorse), `gpt-5.6-luna` (fast & affordable)
+     - *Legacy (rejected as unsupported when Codex is signed in with a ChatGPT account):* `gpt-5.6-sol`, `gpt-5.6-terra`, `gpt-5.5`, `gpt-5.4`, `gpt-5.4-mini`, `gpt-5.3-codex-spark`, `gpt-5.3-codex`
    - **Reasoning effort** — default `high`: `low`, `medium`, `high`, `xhigh`, `max`, `ultra`.
-     - `max`/`ultra` require a GPT-6 or GPT-5.6 model; `ultra` is only on `astra`/`sol`/`terra` (`luna` caps at `max`); legacy models cap at `xhigh`.
+     - `max`/`ultra` require a GPT-6 or GPT-5.6 model; `ultra` is only on `astra`/`sol`/`terra` (`luna` caps at `max`); legacy models from `gpt-5.5` down cap at `xhigh`.
      - `ultra` = maximum reasoning **with automatic task delegation** (slowest and most expensive — reserve for the hardest jobs).
      - If the chosen effort exceeds the chosen model's maximum, fall back to that model's highest supported effort and tell the user.
 2. Select the sandbox mode required for the task; default to `--sandbox read-only` unless edits or network access are necessary.
